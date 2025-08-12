@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>간단 이미지 업로더</title>
+<style>
+  body { font-family: '맑은 고딕', sans-serif; max-width: 600px; margin: 30px auto; padding: 10px; }
+  input[type="file"] { margin-bottom: 10px; }
+  img { max-width: 100%; margin-top: 10px; border: 1px solid #ccc; }
+  textarea { width: 100%; height: 80px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h2>이미지 업로드 미리보기 및 데이터 URL 생성</h2>
+<input type="file" id="imgInput" accept="image/*" />
+<br />
+<img id="preview" alt="이미지 미리보기" />
+<br />
+<label for="dataUrl">이미지 데이터 URL (복사해서 저장하거나 공유 가능):</label>
+<textarea id="dataUrl" readonly></textarea>
+
+<script>
+  const imgInput = document.getElementById('imgInput');
+  const preview = document.getElementById('preview');
+  const dataUrlArea = document.getElementById('dataUrl');
+
+  imgInput.addEventListener('change', () => {
+    const file = imgInput.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      preview.src = reader.result;
+      dataUrlArea.value = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+</script>
+</body>
+</html>

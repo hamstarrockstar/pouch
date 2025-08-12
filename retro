@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>나의 레트로 웹사이트</title>
+  <style>
+    body { background: #fdf6e3; color: #657b83; font-family: 'Courier New', Courier, monospace; }
+    h1 { font-weight: normal; }
+  </style>
+</head>
+<body>
+  <h1>안녕하세요! 여기는 내 레트로 웹사이트예요.</h1>
+  <p>여기에 사진과 글을 올릴 수 있어요.</p>
+  <img src="images/sample.jpg" alt="샘플 이미지" style="max-width: 100%;"/>
+</body>
+</html>
